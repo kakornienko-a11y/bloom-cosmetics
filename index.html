@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BLOOM — Натуральная косметика из Санкт-Петербурга</title>
+    <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<!-- ================= ШАПКА САЙТА ================= -->
+<header class="site-header">
+    <div class="nav-wrap">
+        <a href="#home" class="logo">BLOOM.</a>
+        <nav class="main-nav">
+            <a href="#home">Главная</a>
+            <a href="#catalog">Каталог</a>
+            <a href="#cart">Корзина</a>
+            <a href="#auth">Войти</a>
+            <a href="#account">Кабинет</a>
+            <a href="#checkout">Заказ</a>
+            <a href="#contacts">Контакты</a>
+        </nav>
+        <div class="header-actions">
+            <button class="icon-btn" aria-label="Избранное">♡</button>
+            <button class="icon-btn cart-icon" aria-label="Корзина">
+                🛒 <span id="cart-count" class="cart-count">0</span>
+            </button>
+        </div>
+    </div>
+</header>
+
+<main>
+
+<!-- ================= ГЛАВНАЯ СТРАНИЦА ================= -->
+<section id="home" class="page">
+    <div class="hero">
+        <div class="hero-text">
+            <h1>Натуральная косметика из сердца Петербурга</h1>
+            <p>Мы создаём средства по уходу за кожей на основе растительных экстрактов и научных формул. Каждый продукт — результат любви к природе и заботы о вас.</p>
+            <div class="hero-buttons">
+                <a href="#catalog" class="btn btn-primary">Смотреть каталог →</a>
+                <a href="#contacts" class="btn btn-secondary">Связаться с нами</a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <img src="assets/main-page.png" alt="Натуральная косметика BLOOM — флаконы с растительными экстрактами">
+        </div>
+    </div>
+
+    <!-- Виджет курсов валют (ПР 2) -->
+    <div id="currency-block" class="currency-widget" aria-live="polite">
+        <p class="loading">Загружаем курсы валют…</p>
+    </div>
+
+    <div class="section-block">
+        <h2>Подбор по типу кожи</h2>
+        <p class="section-subtitle">Найдите идеальное средство именно для вашей кожи.</p>
+        <table class="skin-table">
+            <thead>
+                <tr>
+                    <th>Тип кожи</th>
+                    <th>Назначение</th>
+                    <th>Рекомендуемые средства</th>
+                    <th>Активные компоненты</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>Сухая</td><td>Увлажнение, питание</td><td>Крем, Масло, Маска</td><td>Гиалуроновая кислота, масло ши</td></tr>
+                <tr><td>Жирная</td><td>Матирование, очищение</td><td>Тоник, Гель, Сыворотка</td><td>Ниацинамид, салициловая кислота</td></tr>
+                <tr><td>Комбинированная</td><td>Баланс, уход за Т-зоной</td><td>Тоник, Крем, Сыворотка</td><td>Экстракт зелёного чая, пантенол</td></tr>
+                <tr><td>Чувствительная</td><td>Успокоение, защита</td><td>Мицеллярная вода, Крем</td><td>Алоэ вера, ромашка, аллантоин</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="section-block">
+        <h2>Популярные средства</h2>
+        <p class="section-subtitle">Шесть продуктов, которые выбирают наши клиенты чаще всего.</p>
+        <a href="#catalog" class="link-catalog">Весь каталог →</a>
+        <div class="grid popular-grid">
+            <article class="product-card"><h3>Увлажняющая сыворотка</h3><p>Для сухой кожи</p><strong>2 490 ₽</strong></article>
+            <article class="product-card"><h3>Питательный крем</h3><p>Для сухой кожи</p><strong>1 890 ₽</strong></article>
+            <article class="product-card"><h3>Матирующий тоник</h3><p>Для жирной кожи</p><strong>1 290 ₽</strong></article>
+            <article class="product-card"><h3>Очищающий гель</h3><p>Для жирной кожи</p><strong>990 ₽</strong></article>
+            <article class="product-card"><h3>Балансирующий крем</h3><p>Для комбинированной кожи</p><strong>2 190 ₽</strong></article>
+            <article class="product-card"><h3>Успокаивающая маска</h3><p>Для чувствительной кожи</p><strong>1 590 ₽</strong></article>
+        </div>
+    </div>
+</section>
+
+<!-- ================= КАТАЛОГ ================= -->
+<section id="catalog" class="page">
+    <div class="catalog-layout">
+        <aside class="filters">
+            <h2>Каталог</h2>
+            <label class="filter-label">Валюта
+                <select id="currency-select">
+                    <option value="RUB">Рубли (₽)</option>
+                    <option value="EUR">Евро (€)</option>
+                    <option value="USD">Доллары ($)</option>
+                </select>
+            </label>
+            <label class="filter-label">Тип кожи
+                <select id="filter-type">
+                    <option value="all">Все</option>
+                    <option value="dry">Сухая</option>
+                    <option value="oily">Жирная</option>
+                    <option value="combo">Комбинированная</option>
+                    <option value="sens">Чувствительная</option>
+                </select>
+            </label>
+            <label class="filter-label">Назначение
+                <select id="filter-purpose">
+                    <option value="all">Все</option>
+                    <option value="clean">Очищение</option>
+                    <option value="moist">Увлажнение</option>
+                    <option value="nutr">Питание</option>
+                    <option value="prot">Защита</option>
+                </select>
+            </label>
+            <label class="filter-label">Сортировка
+                <select id="sort-price">
+                    <option value="none">Без сортировки</option>
+                    <option value="asc">Цена ↑</option>
+                    <option value="desc">Цена ↓</option>
+                </select>
+            </label>
+        </aside>
+        <div class="catalog-content">
+            <div class="catalog-grid">
+                <p>Загрузка каталога…</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= СТРАНИЦА ПРОДУКТА ================= -->
+<section id="product" class="page">
+    <nav class="breadcrumbs">
+        <a href="#home">Главная</a> / <a href="#catalog">Каталог</a> / <span>Сыворотка</span>
+    </nav>
+    <div class="product-layout">
+        <div class="product-gallery">
+            <img src="assets/product-serum.png" alt="Увлажняющая сыворотка с гиалуроновой кислотой BLOOM">
+        </div>
+        <div class="product-info">
+            <h2>Увлажняющая сыворотка с гиалуроновой кислотой</h2>
+            <p class="product-description">Лёгкая сыворотка мгновенно насыщает кожу влагой, возвращает ей упругость и сияние.</p>
+            <p class="product-price">2 490 ₽</p>
+            <dl class="product-specs">
+                <dt>Объём</dt><dd>30 мл</dd>
+                <dt>Тип кожи</dt><dd>Все типы</dd>
+                <dt>Назначение</dt><dd>Увлажнение</dd>
+                <dt>Страна</dt><dd>Россия</dd>
+            </dl>
+            <div class="product-actions">
+                <button class="btn btn-primary">В корзину</button>
+                <button class="btn btn-secondary">В избранное</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= КОРЗИНА (НОВОЕ В ПР 3) ================= -->
+<section id="cart" class="page">
+    <h2>Корзина</h2>
+    <div class="cart-layout">
+        <div class="cart-items-block">
+            <ul id="cart-list" class="cart-list">
+                <li class="empty-cart">Корзина пуста</li>
+            </ul>
+        </div>
+        <aside class="cart-summary">
+            <h3>Ваш заказ</h3>
+            <p class="cart-total-line">Итого: <strong id="cart-total">0 ₽</strong></p>
+            <a href="#checkout" class="btn btn-primary">Оформить заказ</a>
+        </aside>
+    </div>
+</section>
+
+<!-- ================= АВТОРИЗАЦИЯ (НОВОЕ В ПР 3) ================= -->
+<section id="auth" class="page">
+    <h2>Вход и регистрация</h2>
+    <div class="auth-layout">
+
+        <!-- Блок для гостей -->
+        <div id="auth-guest" class="auth-block">
+            <div class="auth-switch">
+                <a href="#" id="show-login" class="auth-link active">Вход</a>
+                <a href="#" id="show-register" class="auth-link">Регистрация</a>
+            </div>
+
+            <!-- Форма входа -->
+            <form id="login-form" class="auth-form" data-validate novalidate>
+                <h3>Вход в аккаунт</h3>
+                <label>Email
+                    <input type="email" name="email" data-rules="email,required" placeholder="anna@example.com">
+                </label>
+                <label>Пароль
+                    <input type="password" name="password" data-rules="password,required" placeholder="Минимум 6 символов">
+                </label>
+                <button type="submit" class="btn btn-primary">Войти</button>
+            </form>
+
+            <!-- Форма регистрации -->
+            <form id="register-form" class="auth-form" data-validate novalidate style="display:none">
+                <h3>Создать аккаунт</h3>
+                <label>Имя
+                    <input type="text" name="name" data-rules="name,required" placeholder="Анна">
+                </label>
+                <label>Email
+                    <input type="email" name="email" data-rules="email,required" placeholder="anna@example.com">
+                </label>
+                <label>Пароль
+                    <input type="password" name="password" data-rules="password,required" placeholder="Минимум 6 символов">
+                </label>
+                <button type="submit" class="btn btn-primary">Зарегистрироваться</button>
+            </form>
+        </div>
+
+        <!-- Блок для авторизованных пользователей -->
+        <div id="auth-user" class="auth-block" style="display:none">
+            <div class="user-info">
+                <h3>Привет, <span id="user-name">Пользователь</span>! 👋</h3>
+                <p>Вы вошли в личный кабинет. Здесь можно посмотреть историю заказов.</p>
+                <button id="logout-btn" class="btn btn-secondary">Выйти из аккаунта</button>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- ================= ЛИЧНЫЙ КАБИНЕТ (НОВОЕ В ПР 3) ================= -->
+<section id="account" class="page">
+    <h2>Личный кабинет</h2>
+    <p class="section-subtitle">История ваших заказов в магазине BLOOM.</p>
+    <div id="orders-list" class="orders-list">
+        <p class="loading">Загрузка заказов…</p>
+    </div>
+</section>
+
+<!-- ================= ОФОРМЛЕНИЕ ЗАКАЗА ================= -->
+<section id="checkout" class="page">
+    <h2>Оформление заказа</h2>
+    <div class="checkout-layout">
+        <form id="checkout-form" class="checkout-form" data-validate novalidate>
+            <h3>Данные доставки</h3>
+            <label>Адрес доставки
+                <input type="text" id="order-address" name="address" data-rules="required" placeholder="Невский пр., д. 28, кв. 4">
+            </label>
+            <label>Город
+                <input type="text" name="city" value="Санкт-Петербург">
+            </label>
+            <label>Телефон для связи
+                <input type="tel" name="phone" data-rules="phone,required" placeholder="+7 (___) ___-__-__">
+            </label>
+            <label>Комментарий к заказу
+                <textarea name="comment" rows="3"></textarea>
+            </label>
+            <button type="submit" class="btn btn-primary">Подтвердить заказ</button>
+        </form>
+        <aside class="order-summary">
+            <h3>Ваш заказ</h3>
+            <ul id="checkout-items" class="order-items">
+                <li>Товары будут добавлены из корзины</li>
+            </ul>
+            <p class="order-total">Итого: <strong id="checkout-total">0 ₽</strong></p>
+            <p class="order-note">Нажимая кнопку, вы соглашаетесь с политикой обработки персональных данных.</p>
+        </aside>
+    </div>
+</section>
+
+<!-- ================= КОНТАКТЫ ================= -->
+<section id="contacts" class="page">
+    <h2>Контакты</h2>
+    <p class="contacts-slogan">«Красота начинается с заботы о себе»</p>
+    <div class="contacts-layout">
+        <div class="contacts-info">
+            <dl>
+                <dt>Адрес</dt><dd>191186, Санкт-Петербург,<br>Невский проспект, д. 28</dd>
+                <dt>Телефон</dt><dd><a href="tel:+88121234567">+7 (812) 123-45-67</a></dd>
+                <dt>Email</dt><dd><a href="mailto:hello@bloom-spb.ru">hello@bloom-spb.ru</a></dd>
+                <dt>Режим работы</dt><dd>Пн–Пт: 10:00 – 20:00<br>Сб–Вс: 11:00 – 19:00</dd>
+            </dl>
+        </div>
+        <div class="contacts-form-block">
+            <h3>Напишите нам</h3>
+            <form id="contact-form" class="contact-form" data-validate novalidate>
+                <label>Ваше имя
+                    <input type="text" name="name" data-rules="name,required" placeholder="Анна">
+                </label>
+                <label>Email
+                    <input type="email" name="email" data-rules="email,required" placeholder="anna@example.com">
+                </label>
+                <label>Телефон
+                    <input type="tel" name="phone" data-rules="phone,required" placeholder="+7 (___) ___-__-__">
+                </label>
+                <label>Сообщение
+                    <textarea name="message" rows="4" data-rules="message,required" placeholder="Расскажите, чем мы можем помочь…"></textarea>
+                </label>
+                <button type="submit" class="btn btn-primary">Отправить сообщение</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<!-- ================= ПОДВАЛ ================= -->
+<footer class="site-footer">
+    <div class="foot-grid">
+        <div class="foot-col">
+            <h4>BLOOM.</h4>
+            <p>Натуральная косметика из Санкт-Петербурга.</p>
+        </div>
+        <div class="foot-col">
+            <h4>Магазин</h4>
+            <ul>
+                <li><a href="#catalog">Каталог</a></li>
+                <li><a href="#cart">Корзина</a></li>
+                <li><a href="#account">Личный кабинет</a></li>
+            </ul>
+        </div>
+        <div class="foot-col">
+            <h4>Помощь</h4>
+            <ul>
+                <li><a href="#checkout">Доставка</a></li>
+                <li><a href="#contacts">Контакты</a></li>
+            </ul>
+        </div>
+        <div class="foot-col">
+            <h4>Контакты</h4>
+            <p>Невский пр., 28<br><a href="tel:+88121234567">+7 (812) 123-45-67</a><br><a href="mailto:hello@bloom-spb.ru">hello@bloom-spb.ru</a></p>
+        </div>
+    </div>
+    <div class="foot-bottom">
+        <p>© 2026 BLOOM. Все права защищены.</p>
+        <p>Сделано с любовью в Санкт-Петербурге</p>
+    </div>
+</footer>
+
+<script src="assets/script.js"></script>
+</body>
+</html>

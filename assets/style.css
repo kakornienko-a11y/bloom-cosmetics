@@ -1,0 +1,1131 @@
+/* =========================================================
+   BLOOM — интернет-магазин натуральной косметики
+   Полный файл стилей (ПР 1 + ПР 2 + ПР 3)
+   ========================================================= */
+
+/* ---------- 1. БАЗОВЫЕ НАСТРОЙКИ ---------- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+:root {
+    --green: #2e7d5b;
+    --green-dark: #24614a;
+    --cream: #f7f4ef;
+    --text: #2c3e50;
+    --muted: #7f8c8d;
+    --border: #e2ded6;
+    --error: #c0392b;
+    --success: #27ae60;
+    --info: #3498db;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--text);
+    background: #fff;
+    -webkit-font-smoothing: antialiased;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+a {
+    color: var(--green);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+h1, h2, h3, h4 {
+    line-height: 1.25;
+    margin: 0 0 12px;
+    color: var(--text);
+}
+
+h1 { font-size: 2.4rem; }
+h2 { font-size: 1.9rem; }
+h3 { font-size: 1.25rem; }
+h4 { font-size: 1.05rem; }
+
+p { margin: 0 0 14px; }
+
+main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px 60px;
+}
+
+.page {
+    padding: 50px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.page:last-child {
+    border-bottom: none;
+}
+
+.section-block {
+    margin: 50px 0;
+    overflow-x: auto;
+}
+
+.section-subtitle {
+    color: var(--muted);
+    max-width: 640px;
+    margin-bottom: 24px;
+}
+
+/* ---------- 2. ШАПКА И НАВИГАЦИЯ ---------- */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+}
+
+.nav-wrap {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.logo {
+    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--green);
+}
+
+.logo:hover { text-decoration: none; }
+
+.main-nav {
+    display: flex;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+
+.main-nav a {
+    color: var(--text);
+    font-size: 0.98rem;
+    padding: 4px 0;
+    border-bottom: 2px solid transparent;
+}
+
+.main-nav a:hover {
+    color: var(--green);
+    border-bottom-color: var(--green);
+    text-decoration: none;
+}
+
+.header-actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.icon-btn {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: #fff;
+    cursor: pointer;
+    font-size: 1.05rem;
+    position: relative;
+}
+
+.icon-btn:hover {
+    background: var(--cream);
+}
+
+.cart-icon {
+    width: auto;
+    padding: 0 12px;
+    border-radius: 20px;
+    gap: 6px;
+}
+
+.cart-count {
+    background: var(--green);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 10px;
+    min-width: 20px;
+    text-align: center;
+}
+
+/* ---------- 3. КНОПКИ ---------- */
+.btn {
+    display: inline-block;
+    padding: 12px 26px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    font-size: 1rem;
+    font-family: inherit;
+    cursor: pointer;
+    text-align: center;
+    transition: background 0.2s, color 0.2s;
+}
+
+.btn:hover { text-decoration: none; }
+
+.btn-primary {
+    background: var(--green);
+    color: #fff;
+}
+
+.btn-primary:hover {
+    background: var(--green-dark);
+    color: #fff;
+}
+
+.btn-secondary {
+    background: #fff;
+    color: var(--green);
+    border-color: var(--green);
+}
+
+.btn-secondary:hover {
+    background: var(--cream);
+}
+
+.btn-add-to-cart {
+    margin-top: 12px;
+    padding: 8px 16px;
+    background: var(--green);
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: background 0.2s;
+}
+
+.btn-add-to-cart:hover {
+    background: var(--green-dark);
+}
+
+.link-catalog {
+    display: inline-block;
+    margin-bottom: 20px;
+    font-weight: 500;
+}
+
+/* ---------- 4. ГЛАВНАЯ: HERO ---------- */
+.hero {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    flex-wrap: wrap;
+    padding: 30px 0 40px;
+}
+
+.hero-text {
+    flex: 1 1 380px;
+}
+
+.hero-image {
+    flex: 1 1 320px;
+}
+
+.hero-image img {
+    border-radius: 16px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-top: 22px;
+}
+
+/* ---------- 5. ТАБЛИЦА ПОДБОРА ПО ТИПУ КОЖИ ---------- */
+.skin-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+    background: #fff;
+}
+
+.skin-table th,
+.skin-table td {
+    border: 1px solid var(--border);
+    padding: 12px 14px;
+    text-align: left;
+    vertical-align: top;
+}
+
+.skin-table thead th {
+    background: var(--cream);
+    font-weight: 600;
+}
+
+.skin-table tbody tr:nth-child(even) {
+    background: #fcfbf9;
+}
+
+/* ---------- 6. СЕТКИ КАРТОЧЕК ---------- */
+.grid,
+.catalog-grid,
+.popular-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.product-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.product-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+}
+
+.product-card h3 {
+    font-size: 1.08rem;
+    margin-bottom: 8px;
+}
+
+.product-card p {
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin-bottom: 14px;
+}
+
+.product-card strong {
+    font-size: 1.2rem;
+    color: var(--green);
+    margin-top: auto;
+}
+
+/* ---------- 7. КАТАЛОГ ---------- */
+.catalog-layout {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 34px;
+    align-items: start;
+}
+
+.filters {
+    background: var(--cream);
+    border-radius: 12px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.filters h2 {
+    font-size: 1.4rem;
+    margin-bottom: 4px;
+}
+
+.filter-label,
+.filters label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 0.92rem;
+    font-weight: 500;
+}
+
+.catalog-content {
+    min-width: 0;
+}
+
+/* ---------- 8. СТРАНИЦА ПРОДУКТА ---------- */
+.breadcrumbs {
+    font-size: 0.9rem;
+    color: var(--muted);
+    margin-bottom: 24px;
+}
+
+.product-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: start;
+}
+
+.product-gallery img {
+    border-radius: 14px;
+    background: var(--cream);
+}
+
+.product-description {
+    color: #4a5a68;
+}
+
+.product-price {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--green);
+    margin: 18px 0;
+}
+
+.product-specs {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 8px 16px;
+    margin: 0 0 24px;
+    font-size: 0.95rem;
+}
+
+.product-specs dt {
+    color: var(--muted);
+}
+
+.product-specs dd {
+    margin: 0;
+}
+
+.product-actions {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+}
+
+.product-note {
+    font-size: 0.88rem;
+    color: var(--muted);
+}
+
+/* =========================================================
+   ПР № 3 — КОРЗИНА
+   ========================================================= */
+.cart-layout {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 34px;
+    align-items: start;
+}
+
+.cart-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 12px;
+    background: #fff;
+}
+
+.cart-item-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.cart-item-info strong {
+    font-size: 1.05rem;
+}
+
+.cart-item-info span {
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.cart-item-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.cart-item-actions span {
+    font-weight: 600;
+    color: var(--green);
+    font-size: 1.1rem;
+}
+
+.btn-remove {
+    background: none;
+    border: none;
+    color: var(--error);
+    font-size: 1.2rem;
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 4px;
+    transition: background 0.2s;
+}
+
+.btn-remove:hover {
+    background: #fdf3f2;
+}
+
+.cart-summary {
+    background: var(--cream);
+    border-radius: 12px;
+    padding: 24px;
+    position: sticky;
+    top: 80px;
+}
+
+.cart-total-line {
+    font-size: 1.2rem;
+    margin: 16px 0;
+}
+
+.cart-total-line strong {
+    color: var(--green);
+    font-size: 1.4rem;
+}
+
+.empty-cart {
+    text-align: center;
+    color: var(--muted);
+    padding: 40px 20px;
+    font-style: italic;
+}
+
+/* =========================================================
+   ПР № 3 — АВТОРИЗАЦИЯ
+   ========================================================= */
+.auth-layout {
+    max-width: 480px;
+    margin: 0 auto;
+}
+
+.auth-block {
+    background: var(--cream);
+    border-radius: 12px;
+    padding: 30px;
+}
+
+.auth-switch {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 24px;
+    border-bottom: 2px solid var(--border);
+}
+
+.auth-link {
+    padding: 10px 0;
+    font-weight: 500;
+    color: var(--muted);
+    border-bottom: 2px solid transparent;
+    margin-bottom: -2px;
+    transition: color 0.2s, border-color 0.2s;
+}
+
+.auth-link:hover {
+    color: var(--green);
+    text-decoration: none;
+}
+
+.auth-link.active {
+    color: var(--green);
+    border-bottom-color: var(--green);
+}
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.user-info {
+    text-align: center;
+}
+
+.user-info h3 {
+    font-size: 1.5rem;
+    margin-bottom: 12px;
+}
+
+/* ---------- 9. ФОРМЫ (БАЗОВЫЕ СТИЛИ) ---------- */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+form label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 0.93rem;
+    font-weight: 500;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="password"],
+input[type="number"],
+select,
+textarea {
+    width: 100%;
+    padding: 11px 14px;
+    font-family: inherit;
+    font-size: 0.97rem;
+    color: var(--text);
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--green);
+    box-shadow: 0 0 0 3px rgba(46, 125, 91, 0.12);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 90px;
+}
+
+fieldset {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin: 0;
+}
+
+legend {
+    font-weight: 600;
+    font-size: 0.93rem;
+    padding: 0 6px;
+}
+
+fieldset label {
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    font-weight: 400;
+    margin-bottom: 6px;
+}
+
+fieldset input[type="radio"] {
+    width: auto;
+}
+
+.checkbox-label {
+    flex-direction: row !important;
+    align-items: center;
+    gap: 8px;
+    font-weight: 400;
+    font-size: 0.9rem;
+}
+
+.checkbox-label input {
+    width: auto;
+}
+
+/* =========================================================
+   ПР № 2 — ВАЛИДАЦИЯ ФОРМ
+   ========================================================= */
+input.invalid,
+textarea.invalid,
+select.invalid {
+    border: 2px solid #c0392b !important;
+    background-color: #fdf3f2 !important;
+    box-shadow: 0 0 0 3px rgba(192, 57, 43, 0.18) !important;
+    outline: none !important;
+}
+
+input.invalid:focus,
+textarea.invalid:focus,
+select.invalid:focus {
+    border: 2px solid #c0392b !important;
+    background-color: #fdf3f2 !important;
+    box-shadow: 0 0 0 3px rgba(192, 57, 43, 0.25) !important;
+}
+
+.field-error {
+    display: block;
+    color: #c0392b;
+    font-size: 0.85rem;
+    font-weight: 500;
+    line-height: 1.35;
+    margin-top: 5px;
+}
+
+.success-message {
+    color: #1e7e46;
+    background: #eafaf1;
+    border: 1px solid #a9dfbf;
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-top: 12px;
+    font-size: 0.94rem;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-4px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* =========================================================
+   ПР № 2 — ВИДЖЕТ КУРСОВ ВАЛЮТ
+   ========================================================= */
+.currency-widget {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px;
+    margin: 30px 0;
+}
+
+.currency-widget h3 {
+    text-align: center;
+    font-size: 1.2rem;
+    margin-bottom: 18px;
+}
+
+.currency-rates {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin: 16px 0;
+}
+
+.currency-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    min-width: 130px;
+    padding: 14px 22px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s;
+}
+
+.currency-item:hover {
+    transform: translateY(-2px);
+}
+
+.currency-code {
+    font-weight: 700;
+    font-size: 1.2rem;
+    letter-spacing: 1px;
+    color: var(--text);
+}
+
+.currency-value {
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+.currency-change {
+    font-size: 0.88rem;
+    font-weight: 500;
+}
+
+.loading {
+    color: var(--muted);
+    font-style: italic;
+    text-align: center;
+    padding: 10px 0;
+}
+
+.error {
+    color: #c0392b;
+    text-align: center;
+    padding: 10px 0;
+    font-weight: 500;
+}
+
+.tip {
+    color: var(--success);
+    font-style: italic;
+    text-align: center;
+    font-size: 0.92rem;
+    margin: 12px 0 0;
+}
+
+/* =========================================================
+   ПР № 3 — ЛИЧНЫЙ КАБИНЕТ И ЗАКАЗЫ
+   ========================================================= */
+.orders-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.order-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    transition: box-shadow 0.2s;
+}
+
+.order-card:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.order-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+}
+
+.order-header strong {
+    font-size: 1.1rem;
+    color: var(--text);
+}
+
+.order-date {
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.order-products {
+    color: #4a5a68;
+    margin-bottom: 8px;
+    line-height: 1.5;
+}
+
+.order-address {
+    color: var(--muted);
+    font-size: 0.95rem;
+    margin-bottom: 12px;
+}
+
+.order-total {
+    font-size: 1.1rem;
+    margin: 0;
+}
+
+.order-total strong {
+    color: var(--green);
+    font-size: 1.2rem;
+}
+
+.empty-orders {
+    text-align: center;
+    color: var(--muted);
+    padding: 40px 20px;
+    font-style: italic;
+}
+
+/* ---------- 10. ОФОРМЛЕНИЕ ЗАКАЗА ---------- */
+.checkout-layout {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 34px;
+    align-items: start;
+}
+
+.checkout-form {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 26px;
+}
+
+.order-summary {
+    background: var(--cream);
+    border-radius: 12px;
+    padding: 24px;
+}
+
+.order-items {
+    list-style: none;
+    margin: 0 0 16px;
+    padding: 0;
+    font-size: 0.95rem;
+}
+
+.order-items li {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 0;
+    border-bottom: 1px dashed var(--border);
+}
+
+.order-total {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1.15rem;
+    font-weight: 600;
+}
+
+.order-note {
+    font-size: 0.82rem;
+    color: var(--muted);
+}
+
+/* ---------- 11. КОНТАКТЫ ---------- */
+.contacts-slogan {
+    font-style: italic;
+    color: var(--green);
+    margin-bottom: 26px;
+}
+
+.contacts-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 40px;
+    align-items: start;
+}
+
+.contacts-info dl {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 12px 16px;
+    margin: 0;
+}
+
+.contacts-info dt {
+    font-weight: 600;
+    color: var(--muted);
+    font-size: 0.92rem;
+}
+
+.contacts-info dd {
+    margin: 0;
+}
+
+.contacts-form-block {
+    background: var(--cream);
+    border-radius: 12px;
+    padding: 26px;
+}
+
+/* ---------- 12. ПОДВАЛ ---------- */
+.site-footer {
+    background: var(--cream);
+    border-top: 1px solid var(--border);
+    padding: 44px 20px 22px;
+    font-size: 0.93rem;
+}
+
+.foot-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 1fr 1.2fr;
+    gap: 30px;
+}
+
+.foot-col h4 {
+    margin-bottom: 12px;
+}
+
+.foot-col ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.foot-col li {
+    margin-bottom: 8px;
+}
+
+.foot-col a {
+    color: var(--text);
+}
+
+.foot-bottom {
+    max-width: 1200px;
+    margin: 30px auto 0;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+.foot-bottom p { margin: 0; }
+
+/* =========================================================
+   ПР № 3 — УВЕДОМЛЕНИЯ
+   ========================================================= */
+.notification {
+    position: fixed;
+    top: 80px;
+    right: 20px;
+    padding: 14px 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    font-size: 0.95rem;
+    font-weight: 500;
+    z-index: 1000;
+    opacity: 0;
+    transform: translateX(400px);
+    transition: opacity 0.3s, transform 0.3s;
+    max-width: 360px;
+}
+
+.notification.show {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.notification-success {
+    background: #eafaf1;
+    color: #1e7e46;
+    border: 1px solid #a9dfbf;
+}
+
+.notification-error {
+    background: #fdf3f2;
+    color: #c0392b;
+    border: 1px solid #f5c6cb;
+}
+
+.notification-info {
+    background: #e3f2fd;
+    color: #1976d2;
+    border: 1px solid #90caf9;
+}
+
+/* =========================================================
+   АДАПТИВНОСТЬ
+   ========================================================= */
+@media (max-width: 1200px) {
+    main { padding: 0 18px 50px; }
+    h1 { font-size: 2.1rem; }
+}
+
+@media (max-width: 900px) {
+    .catalog-layout,
+    .checkout-layout,
+    .product-layout,
+    .contacts-layout,
+    .cart-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .filters {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .filters label,
+    .filter-label {
+        flex: 1 1 45%;
+    }
+
+    .foot-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .cart-summary {
+        position: static;
+    }
+}
+
+@media (max-width: 640px) {
+    h1 { font-size: 1.7rem; }
+    h2 { font-size: 1.5rem; }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .currency-rates {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .currency-item {
+        flex-direction: row;
+        justify-content: space-between;
+        padding: 12px 16px;
+    }
+
+    .grid,
+    .catalog-grid,
+    .popular-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .foot-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .foot-bottom {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .cart-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .cart-item-actions {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .notification {
+        left: 20px;
+        right: 20px;
+        max-width: none;
+    }
+}
+
+@media (max-width: 360px) {
+    main { padding: 0 12px 40px; }
+    h1 { font-size: 1.5rem; }
+    .btn { padding: 10px 18px; font-size: 0.95rem; }
+}
