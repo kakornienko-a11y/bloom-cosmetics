@@ -166,9 +166,9 @@ function renderCart() {
    4. АВТОРИЗАЦИЯ (новое в ПР 3)
    ========================================================= */
 
-   const API_BASE = window.location.hostname === 'localhost' 
-       ? 'http://127.0.0.1:8000' 
-       : '';
+   const API_BASE = window.location.hostname.includes('onrender.com')
+    ? 'https://bloom-api-jech.onrender.com'
+    : 'http://127.0.0.1:8000';
 function getToken() {
     return localStorage.getItem('bloom_token');
 }
